@@ -1,5 +1,5 @@
-import { formaterPeriode } from '../felles/datoFormat';
-import { kronerMedTusenSkilleEllerStrek } from '../felles/tekstutils';
+import { formaterPeriode } from '../../felles/datoFormat';
+import { kronerMedTusenSkilleEllerStrek } from '../../felles/tekstutils';
 import {
     erFaktaDagligReisePrivatBil,
     VilkårFakta,
@@ -11,8 +11,8 @@ import {
     FaktaReiseTilSamlingPrivatBil,
     NødvendigUtgiftReiseTilSamling,
     erFaktaReiseTilSamlingPrivatBil,
-} from './typer/vilkår';
-import { svarVurderingTilTekst } from './typer/vilkårperiode';
+} from '../typer/vilkår';
+import { svarVurderingTilTekst } from '../typer/vilkårperiode';
 
 export const Fakta: React.FC<{ fakta: VilkårFakta }> = ({ fakta }) => {
     if (!fakta) return null;

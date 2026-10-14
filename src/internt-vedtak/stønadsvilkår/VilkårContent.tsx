@@ -1,22 +1,22 @@
 import React from 'react';
 
-import { NonBreakingDiv } from './felles';
+import { Fakta } from './VilkårFakta';
+import { formaterNorskDato } from '../../felles/datoFormat';
+import { tekstEllerFeil } from '../../felles/tekstutils';
+import IkkeOppfylt from '../../ikoner/IkkeOppfylt';
+import { IkkeVurdert } from '../../ikoner/IkkeVurdert';
+import InfoIkon from '../../ikoner/InfoIkon';
+import OppfyltIkon from '../../ikoner/OppfyltIkon';
+import SlettetIkon from '../../ikoner/SlettetIkon';
+import { NonBreakingDiv } from '../felles';
+import { KommentarSlettet } from '../felles/KommentarSlettet';
 import {
     resultatTilTekst,
     Vilkår,
     Vilkårsresultat,
     Vurdering,
     vilkårtypeTilTekst,
-} from './typer/vilkår';
-import { formaterNorskDato } from '../felles/datoFormat';
-import { tekstEllerFeil } from '../felles/tekstutils';
-import IkkeOppfylt from '../ikoner/IkkeOppfylt';
-import { IkkeVurdert } from '../ikoner/IkkeVurdert';
-import InfoIkon from '../ikoner/InfoIkon';
-import OppfyltIkon from '../ikoner/OppfyltIkon';
-import SlettetIkon from '../ikoner/SlettetIkon';
-import { KommentarSlettet } from './felles/KommentarSlettet';
-import { Fakta } from './VilkårFakta';
+} from '../typer/vilkår';
 
 const resultatIkon = (resultat: Vilkårsresultat) => {
     switch (resultat) {
