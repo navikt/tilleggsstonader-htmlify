@@ -33,6 +33,7 @@ export const genererKjørelisteBehandlingBrev = (data: KjørelisteBehandlingBrev
                 <Signatur
                     enhet={data.behandlendeEnhet}
                     saksbehandlersignatur={data.saksbehandlerSignatur}
+                    besluttersignatur={data.beslutterSignatur}
                 />
             </body>
         </html>
@@ -55,6 +56,7 @@ export const Body: React.FC<{ data: KjørelisteBehandlingBrevData }> = ({ data }
             <Signatur
                 enhet={data.behandlendeEnhet}
                 saksbehandlersignatur={data.saksbehandlerSignatur}
+                besluttersignatur={data.beslutterSignatur}
             />
         </>
     );

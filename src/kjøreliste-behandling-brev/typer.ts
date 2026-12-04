@@ -4,6 +4,7 @@ export interface KjørelisteBehandlingBrevData {
     behandletDato: string;
     behandlendeEnhet: string;
     saksbehandlerSignatur?: string;
+    beslutterSignatur?: string;
     beregning: PrivatBilOppsummertBeregning;
     satser: SatsDagligReisePrivatBil[];
     begrunnelse?: string;
