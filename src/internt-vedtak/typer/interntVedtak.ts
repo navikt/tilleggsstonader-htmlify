@@ -11,7 +11,6 @@ export interface InterntVedtak {
     behandling: Behandlinginfo;
     søknad?: Søknad;
     roahVilkår?: ROAHVilkår[];
-    roahSlettedeReiser?: Vilkår[];
     målgrupper: Vilkårperiode[];
     aktiviteter: Vilkårperiode[];
     vedtaksperioder: Vedtaksperiode[];

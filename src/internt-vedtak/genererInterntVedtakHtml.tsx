@@ -45,10 +45,7 @@ const asyncHtml = (data: InterntVedtak) => (
                 stønadstype={data.behandling.stønadstype}
             />
             <VilkårContent vilkårsett={data.vilkår} />
-            <ROAHContent
-                vilkårsett={data.roahVilkår ?? []}
-                slettedeReiser={data.roahSlettedeReiser ?? []}
-            />
+            <ROAHContent vilkårsett={data.roahVilkår ?? []} />
             <VedtaksperioderContent perioder={data.vedtaksperioder} />
             <RammevedtakContent rammevedtak={data.rammevedtakPrivatBil} />
             <BeregningsresultatContent beregningsresultat={data.beregningsresultat} />

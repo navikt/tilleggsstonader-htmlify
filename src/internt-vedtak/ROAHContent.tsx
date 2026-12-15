@@ -16,11 +16,8 @@ import {
 import { svarVurderingTilTekst } from './typer/vilkårperiode';
 import { kronerMedTusenSkilleEllerStrek, tekstEllerFeil } from '../felles/tekstutils';
 
-export const ROAHContent: React.FC<{ vilkårsett: ROAHVilkår[]; slettedeReiser: Vilkår[] }> = ({
-    vilkårsett,
-    slettedeReiser,
-}) => {
-    if (vilkårsett.length === 0 && slettedeReiser.length === 0) {
+export const ROAHContent: React.FC<{ vilkårsett: ROAHVilkår[] }> = ({ vilkårsett }) => {
+    if (vilkårsett.length === 0) {
         return null;
     }
 
@@ -43,19 +40,6 @@ export const ROAHContent: React.FC<{ vilkårsett: ROAHVilkår[]; slettedeReiser:
                     </div>
                 </section>
             ))}
-            {slettedeReiser.length > 0 && (
-                <section>
-                    <h3>Slettede reiser uten tilknyttet midlertidig bosted</h3>
-                    {slettedeReiser.map((reise, index) => (
-                        <React.Fragment key={index}>
-                            <h4>{tekstEllerFeil(vilkårtypeTilTekst, reise.type)}</h4>
-                            <div className="roah-reise-wrapper">
-                                <VilkårOgFakta vilkår={reise} />
-                            </div>
-                        </React.Fragment>
-                    ))}
-                </section>
-            )}
         </>
     );
 };
