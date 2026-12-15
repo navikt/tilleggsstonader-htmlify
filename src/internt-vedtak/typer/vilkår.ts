@@ -22,7 +22,11 @@ export type VilkårFakta =
     | FaktaFlyttebyrå
     | FaktaFlyttingSelv
     | FaktaFlyttingUbestemt
-    | FaktaLøpendeUtgifterEnBolig;
+    | FaktaLøpendeUtgifterEnBolig
+    | FaktaROAHOffentligTransport
+    | FaktaROAHPrivatBil
+    | FaktaROAHUbestemt
+    | FaktaROAHMidlertidigBosted;
 
 export interface VilkårFaktaBase {
     adresse?: string;
@@ -117,6 +121,54 @@ export interface FaktaLøpendeUtgifterEnBolig extends VilkårFaktaBase {
     utgiftAktivitetssted: number;
 }
 
+export interface FaktaROAHOffentligTransport extends VilkårFaktaBase {
+    type: VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT;
+    reiseId: string;
+    aktivitetId: string;
+    typeReiseformål: TypeReiseformål;
+    nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
+    utgifterOffentligTransport: number;
+    begrunnelse?: string | null;
+}
+
+export interface FaktaROAHPrivatBil extends VilkårFaktaBase {
+    type: VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_PRIVAT_BIL;
+    reiseId: string;
+    aktivitetId: string;
+    typeReiseformål: TypeReiseformål;
+    nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
+    reiseavstand: number;
+    bompenger?: number | null;
+    fergekostnad?: number | null;
+    parkering?: number | null;
+    piggdekkavgift?: number | null;
+    begrunnelse?: string | null;
+}
+
+export interface FaktaROAHUbestemt extends VilkårFaktaBase {
+    type: VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT;
+    reiseId: string;
+    aktivitetId: string;
+    typeReiseformål: TypeReiseformål;
+}
+
+export interface FaktaROAHMidlertidigBosted extends VilkårFaktaBase {
+    type: VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_MIDLERTIDIG_BOSTED;
+    aktivitetId: string;
+    fraAdresse: string;
+    tilAdresse: string;
+    antallHjemreiserOrdinærKvote?: number | null;
+    begrunnelseAntallHjemreiser?: string | null;
+}
+
+export type TypeReiseformål = 'OPPSTART' | 'AVSLUTNING' | 'HJEMREISE';
+
+export const typeReiseformålTilTekst: Record<TypeReiseformål, string> = {
+    OPPSTART: 'Oppstart',
+    AVSLUTNING: 'Avslutning',
+    HJEMREISE: 'Hjemreise',
+};
+
 export interface TilbudFlyttebyrå {
     navn: string | null;
     pris: number | null;
@@ -132,6 +184,10 @@ export enum VilkårFaktaType {
     FLYTTING_FLYTTE_SELV = 'FLYTTING_FLYTTE_SELV',
     FLYTTING_UBESTEMT = 'FLYTTING_UBESTEMT',
     LØPENDE_UTGIFTER_EN_BOLIG = 'LØPENDE_UTGIFTER_EN_BOLIG',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT = 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_PRIVAT_BIL = 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_PRIVAT_BIL',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT = 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_MIDLERTIDIG_BOSTED = 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_MIDLERTIDIG_BOSTED',
 }
 
 export const vilkårFaktaTypeTilTeXt: Record<VilkårFaktaType, string> = {
@@ -144,6 +200,10 @@ export const vilkårFaktaTypeTilTeXt: Record<VilkårFaktaType, string> = {
     FLYTTING_FLYTTE_SELV: 'Flytting selv',
     FLYTTING_UBESTEMT: 'Ubestemt flytting',
     LØPENDE_UTGIFTER_EN_BOLIG: 'Løpende utgifter én bolig',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT: 'Offentlig transport',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_PRIVAT_BIL: 'Privat bil',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT: 'Ubestemt reisemåte',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_MIDLERTIDIG_BOSTED: 'Midlertidig bosted',
 };
 
 export interface DelvilkårInternt {
@@ -166,6 +226,9 @@ export enum Vilkårtype {
     REISE_TIL_SAMLING = 'REISE_TIL_SAMLING',
     FLYTTING_TSO = 'FLYTTING_TSO',
     FLYTTING_TSR = 'FLYTTING_TSR',
+    ROAH_OPPSTART_AVSLUTNING = 'ROAH_OPPSTART_AVSLUTNING',
+    ROAH_HJEMREISE = 'ROAH_HJEMREISE',
+    ROAH_MIDLERTIDIG_BOSTED_PERIODE = 'ROAH_MIDLERTIDIG_BOSTED_PERIODE',
 }
 
 export const vilkårtypeTilTekst: Record<Vilkårtype, string> = {
@@ -177,7 +240,15 @@ export const vilkårtypeTilTekst: Record<Vilkårtype, string> = {
     REISE_TIL_SAMLING: 'Vilkår om reise til samling',
     FLYTTING_TSO: 'Vilkår om flytting',
     FLYTTING_TSR: 'Vilkår om flytting',
+    ROAH_OPPSTART_AVSLUTNING: 'Vilkår om reise ved oppstart eller avslutning',
+    ROAH_HJEMREISE: 'Vilkår om hjemreise',
+    ROAH_MIDLERTIDIG_BOSTED_PERIODE: 'Midlertidig bosted i perioden',
 };
+
+export interface ROAHVilkår {
+    midlertidigBosted: Vilkår;
+    reiser: Vilkår[];
+}
 
 export enum Vilkårsresultat {
     OPPFYLT = 'OPPFYLT',

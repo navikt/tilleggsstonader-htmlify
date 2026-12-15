@@ -1,6 +1,7 @@
 import { NonBreakingDiv } from '../felles';
 import { DagligReiseBeregningsresultatTabell } from './dagligeReiser/DagligeReiserBeregningsresultatTabell';
 import { ReiseTilSamlingBeregningsresultatTabell } from './reiseTilSamling/ReiseTilSamlingBeregningsresultatTabell';
+import { ROAHBeregningsresultat } from './ROAHBeregningsresultat';
 import { formaterPeriode } from '../../felles/datoFormat';
 import { booleanTilJaNei, kronerMedTusenSkilleEllerStrek } from '../../felles/tekstutils';
 import {
@@ -44,6 +45,11 @@ export const BeregningsresultatContent: React.FC<{
             {beregningsresultat.reiseTilSamling && (
                 <ReiseTilSamlingBeregningsresultatTabell
                     beregningsresultat={beregningsresultat.reiseTilSamling}
+                />
+            )}
+            {beregningsresultat.reiseOppstartAvslutningHjemreise && (
+                <ROAHBeregningsresultat
+                    beregningsresultat={beregningsresultat.reiseOppstartAvslutningHjemreise}
                 />
             )}
             {beregningsresultat.flytting && (

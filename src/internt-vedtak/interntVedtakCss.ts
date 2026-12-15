@@ -71,6 +71,22 @@ body {
     border-left: 2px solid grey;
 }
 
+.vilkar-rad-content.uten-kantlinje {
+    border-left: none;
+}
+
+.roah-parent-wrapper {
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid grey;
+}
+
+.roah-reise-wrapper {
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid grey;
+}
+
 .vilkårsresultat-ikon {
     display: inline-block;
     width: 24px;

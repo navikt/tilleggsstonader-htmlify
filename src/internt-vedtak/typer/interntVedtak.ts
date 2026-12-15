@@ -3,13 +3,15 @@ import { RammevedtakPrivatBil } from './rammevedtakPrivatBil';
 import { Søknad } from './søknad';
 import { Vedtak } from './vedtak';
 import { Vedtaksperiode } from './vedtaksperiode';
-import { Vilkår } from './vilkår';
+import { ROAHVilkår, Vilkår } from './vilkår';
 import { Vilkårperiode } from './vilkårperiode';
 import { Stønadstype } from '../../felles/stønadstype';
 
 export interface InterntVedtak {
     behandling: Behandlinginfo;
     søknad?: Søknad;
+    roahVilkår?: ROAHVilkår[];
+    roahSlettedeReiser?: Vilkår[];
     målgrupper: Vilkårperiode[];
     aktiviteter: Vilkårperiode[];
     vedtaksperioder: Vedtaksperiode[];

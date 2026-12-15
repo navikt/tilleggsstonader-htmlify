@@ -2,6 +2,7 @@ import express from 'express';
 import type { Request, Response } from 'express';
 
 import { logError, logSecureInfo } from './felles/logger';
+import { Stønadstype } from './felles/stønadstype';
 import genererInterntVedtakHtml from './internt-vedtak/genererInterntVedtakHtml';
 import { InterntVedtak } from './internt-vedtak/typer/interntVedtak';
 import { genererKjørelisteHtml } from './kjøreliste/genererKjørelisteHtml';
@@ -16,6 +17,12 @@ import genererSøknadHtml from './søknad/genererSøknadHtml';
 import { Søknad } from './søknad/typer';
 
 const router = express.Router();
+const interntVedtakLogRequest = {
+    method: 'POST',
+    originalUrl: '/api/internt-vedtak',
+    header: () => undefined,
+} as unknown as Request;
+
 router.get('/status', (_, res) => {
     res.status(200).end();
 });
@@ -75,11 +82,25 @@ router.post('/internt-vedtak', async (req: Request, res: Response) => {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.end(html);
     } catch (feil) {
-        const error = feil as Error;
-        logError(`Generering av internt-vedtak feilet: Sjekk secure-logs`, req);
-        logSecureInfo(`Feilet håndtering av ${JSON.stringify(data)}`, req, feil);
+        const behandlingId = data?.behandling?.behandlingId;
+        const stønadstype = data?.behandling?.stønadstype;
+        const loggdetaljer = [
+            'INTERNT_VEDTAK_GENERERING_FEILET',
+            ...(typeof behandlingId === 'string' &&
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+                behandlingId
+            )
+                ? [`behandlingId=${behandlingId}`]
+                : []),
+            ...(typeof stønadstype === 'string' &&
+            Object.values(Stønadstype).includes(stønadstype as Stønadstype)
+                ? [`stønadstype=${stønadstype}`]
+                : []),
+        ].join(' ');
+        logError(loggdetaljer, interntVedtakLogRequest);
+        logSecureInfo(loggdetaljer, interntVedtakLogRequest);
 
-        res.status(500).send(`Generering av internt-vedtak feilet: ${error.message}`);
+        res.status(500).send('Generering av internt vedtak feilet.');
         return;
     }
 });

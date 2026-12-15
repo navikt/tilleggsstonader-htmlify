@@ -6,6 +6,7 @@ import Behandling from './Behandling';
 import { BeregningsresultatContent } from './beregningsresultat/BeregningsresultatContent';
 import interntVedtakCss from './interntVedtakCss';
 import { RammevedtakContent } from './RammevedtakContent';
+import { ROAHContent } from './ROAHContent';
 import { VilkårContent } from './stønadsvilkår/VilkårContent';
 import Søknadsinformasjon from './Søknadsinformasjon';
 import { InterntVedtak } from './typer/interntVedtak';
@@ -44,6 +45,10 @@ const asyncHtml = (data: InterntVedtak) => (
                 stønadstype={data.behandling.stønadstype}
             />
             <VilkårContent vilkårsett={data.vilkår} />
+            <ROAHContent
+                vilkårsett={data.roahVilkår ?? []}
+                slettedeReiser={data.roahSlettedeReiser ?? []}
+            />
             <VedtaksperioderContent perioder={data.vedtaksperioder} />
             <RammevedtakContent rammevedtak={data.rammevedtakPrivatBil} />
             <BeregningsresultatContent beregningsresultat={data.beregningsresultat} />
