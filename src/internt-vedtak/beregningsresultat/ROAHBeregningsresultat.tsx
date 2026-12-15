@@ -5,12 +5,7 @@ import {
     BeregningsgrunnlagPrivatBilROAH,
     BeregningsresultatROAH,
 } from '../typer/beregningsresultat';
-
-const reiseformålTilTekst = {
-    OPPSTART: 'Oppstart',
-    AVSLUTNING: 'Avslutning',
-    HJEMREISE: 'Hjemreise',
-};
+import { typeReiseformålTilTekst } from '../typer/vilkår';
 
 const transportmiddelTilTekst = {
     OFFENTLIG_TRANSPORT: 'Offentlig transport',
@@ -60,9 +55,9 @@ export const ROAHBeregningsresultat: React.FC<{
                                                 ? formaterPeriode(grunnlag)
                                                 : formaterNorskDato(grunnlag.fom)}
                                         </td>
-                                        <td>{reiseformålTilTekst[grunnlag.typeReiseformål]}</td>
+                                        <td>{typeReiseformålTilTekst[grunnlag.typeReiseformål]}</td>
                                         <td>{transportmiddelTilTekst[grunnlag.transportmiddel]}</td>
-                                        <td>{bil ? `${formatSats(bil.sats)} kr/km` : '-'}</td>
+                                        <td>{bil ? `${formatTall(bil.sats)} kr/km` : '-'}</td>
                                         <td>
                                             {bil ? `${formatTall(bil.totalReiseavstand)} km` : '-'}
                                         </td>
@@ -85,11 +80,9 @@ export const ROAHBeregningsresultat: React.FC<{
 );
 
 const formatTall = (verdi: number): string =>
-    Number(verdi).toLocaleString('no-NO', {
+    verdi.toLocaleString('no-NO', {
         ...(Number.isInteger(verdi) ? {} : { minimumFractionDigits: 2 }),
     });
-
-const formatSats = (sats: number): string => formatTall(sats);
 
 const Ekstrakostnader: React.FC<{
     kostnader: BeregningsgrunnlagPrivatBilROAH['ekstrakostnader'] | undefined;
