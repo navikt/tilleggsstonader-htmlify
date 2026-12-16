@@ -65,6 +65,7 @@ body {
 
 .vilkar-rad-content {
     margin-top: 5px;
+    margin-bottom: 16px;
     margin-left: 5px;
     padding-left: 10px;
     border-left: 2px solid grey;
@@ -150,5 +151,4 @@ td, th {
     vertical-align: top;
     padding: 3px 10px;
 }
-
 `;

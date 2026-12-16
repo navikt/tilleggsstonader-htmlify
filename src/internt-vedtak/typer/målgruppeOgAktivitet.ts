@@ -10,6 +10,7 @@ export enum MålgruppeType {
     INGEN_MÅLGRUPPE = 'INGEN_MÅLGRUPPE',
     TILTAKSPENGER = 'TILTAKSPENGER',
     KVALIFISERINGSSTØNAD = 'KVALIFISERINGSSTØNAD',
+    ARBEIDSSØKER = 'ARBEIDSSØKER',
 }
 
 export enum FaktiskMålgruppeType {
@@ -40,6 +41,7 @@ export const målgruppeTilTekst: Record<MålgruppeType, string> = {
     INGEN_MÅLGRUPPE: 'Ingen målgruppe',
     TILTAKSPENGER: 'Tiltakspenger',
     KVALIFISERINGSSTØNAD: 'Kvalifiseringsstønad',
+    ARBEIDSSØKER: 'Arbeidssøker',
 };
 
 export const faktiskMålgruppeTilTekst: Record<FaktiskMålgruppeType, string> = {

@@ -10,3 +10,8 @@ export const formaterNorskDatoTid = (dato: string): string => {
 
 export const formaterPeriode = (periode: Periode) =>
     `${formaterNorskDato(periode.fom)} - ${formaterNorskDato(periode.tom)}`;
+
+export const formaterNullablePeriodeEllerTomStreng = (fom?: string, tom?: string): string => {
+    if (!fom || !tom) return '';
+    return `${formaterNorskDato(fom)} - ${formaterNorskDato(tom)}`;
+};

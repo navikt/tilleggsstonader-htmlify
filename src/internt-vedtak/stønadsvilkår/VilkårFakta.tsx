@@ -1,28 +1,28 @@
-import { formaterPeriode } from '../felles/datoFormat';
-import { booleanTilJaNei, kronerMedTusenSkilleEllerStrek } from '../felles/tekstutils';
+import { formaterPeriode } from '../../felles/datoFormat';
+import { kronerMedTusenSkilleEllerStrek, booleanTilJaNei } from '../../felles/tekstutils';
 import {
     erFaktaDagligReiseOffentligTransport,
     erFaktaDagligReisePrivatBil,
-    erFaktaReiseTilSamlingDrosje,
-    erFaktaReiseTilSamlingOffentligTransport,
-    erFaktaReiseTilSamlingPrivatBil,
     erFaktaFlyttebyrå,
     erFaktaFlyttingSelv,
     erFaktaFlyttingUbestemt,
     erFaktaLøpendeUtgifterEnBolig,
-    FaktaLøpendeUtgifterEnBolig,
+    erFaktaReiseTilSamlingDrosje,
+    erFaktaReiseTilSamlingOffentligTransport,
+    erFaktaReiseTilSamlingPrivatBil,
     FaktaDagligReiseOffentligTransport,
     FaktaDagligReisePrivatBil,
-    FaktaReiseTilSamlingDrosje,
-    FaktaReiseTilSamlingOffentligTransport,
-    FaktaReiseTilSamlingPrivatBil,
     FaktaFlyttebyrå,
     FaktaFlyttingSelv,
     FaktaFlyttingUbestemt,
+    FaktaLøpendeUtgifterEnBolig,
+    FaktaReiseTilSamlingDrosje,
+    FaktaReiseTilSamlingOffentligTransport,
+    FaktaReiseTilSamlingPrivatBil,
     NødvendigUtgiftReiseTilSamling,
     VilkårFakta,
-} from './typer/vilkår';
-import { svarVurderingTilTekst } from './typer/vilkårperiode';
+} from '../typer/vilkår';
+import { svarVurderingTilTekst } from '../typer/vilkårperiode';
 
 export const Fakta: React.FC<{ fakta: VilkårFakta }> = ({ fakta }) => {
     if (!fakta) return null;
