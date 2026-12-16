@@ -8,17 +8,6 @@ import { tekstEllerFeil } from '../../felles/tekstutils';
 import { NonBreakingDiv } from '../felles';
 import { Vilkår, vilkårtypeTilTekst } from '../typer/vilkår';
 
-const formaterDatoMedUtgift = (vilkår: Vilkår): string => {
-    let str = '';
-    if (vilkår.fom && vilkår.tom) {
-        str = `${formaterNorskDato(vilkår.fom)} til ${formaterNorskDato(vilkår.tom)}`;
-        if (Number.isInteger(vilkår.utgift)) {
-            str = ` - ${str} ${vilkår.utgift}kr`;
-        }
-    }
-    return str;
-};
-
 const grupperPerTypeOgBarn = (vilkårsett: Vilkår[]): Record<string, Vilkår[]> => {
     return vilkårsett.reduce(
         (acc, vilkår) => {
