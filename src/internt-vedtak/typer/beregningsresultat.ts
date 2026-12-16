@@ -1,9 +1,56 @@
+import { BeregningsresultatDagligReise } from './beregningsresultatDagligeReiser';
+import { BeregningsresultatReiseTilSamling } from './beregningsresultatReiseTilSamling';
+import { AktivitetType, FaktiskMålgruppeType } from './målgruppeOgAktivitet';
+
 export interface Beregningsresultat {
     tilsynBarn?: BeregningsresultatTilsynBarn[];
     læremidler?: BeregningsresultatLæremidler[];
     boutgifter?: BeregningsresultatBoutgifter[];
     dagligReise?: BeregningsresultatDagligReise;
     reiseTilSamling?: BeregningsresultatReiseTilSamling;
+    flytting?: BeregningsresultatFlytting;
+}
+
+export interface BeregningsresultatFlytting {
+    resultater: BeregningsresultatFlyttevilkår[];
+}
+
+export interface BeregningsresultatFlyttevilkår {
+    fraTidligereVedtak: boolean;
+    fom: string;
+    tom: string;
+    grunnlag: BeregningsgrunnlagFlytting;
+    beløp: number;
+    målgruppe: FaktiskMålgruppeType;
+}
+
+export type BeregningsgrunnlagFlytting =
+    BeregningsgrunnlagFlyttebyrå | BeregningsgrunnlagFlytteSelv;
+
+export interface BeregningsgrunnlagFlyttebyrå {
+    type: 'FLYTTEBYRÅ';
+    tilbud: BeregningsgrunnlagFlyttebyråTilbud[];
+    erUtgifterDokumentert: boolean;
+}
+
+export interface BeregningsgrunnlagFlyttebyråTilbud {
+    navn: string;
+    pris: number;
+    erValgt: boolean;
+}
+
+export interface BeregningsgrunnlagFlytteSelv {
+    type: 'FLYTTE_SELV';
+    erUtgifterDokumentert: boolean;
+    avstandEnVei: number;
+    sats: number;
+    satsBekreftet: boolean;
+    henger: number;
+    leiebil: number;
+    bompenger: number;
+    ferge: number;
+    parkering: number;
+    annet: number;
 }
 
 export interface BeregningsresultatTilsynBarn {
@@ -20,69 +67,40 @@ export interface BeregningsresultatLæremidler {
     fom: string;
     tom: string;
     antallMåneder: number;
+    studienivå: string;
+    studieprosent: number;
     stønadsbeløpPerMåned: number;
     stønadsbeløpForPeriode: number;
     utbetalingsdato: string;
+    delAvTidligereUtbetaling: boolean;
+    aktivitet: AktivitetType;
+    målgruppe: string; // Faktisk målgruppe
 }
 
 export interface BeregningsresultatBoutgifter {
     fom: string;
     tom: string;
-    antallMåneder: number;
     stønadsbeløp: number;
+    makssatsBekreftet: boolean;
+    delAvTidligereUtbetaling: boolean;
+    skalFåDekketFaktiskeUtgifter: boolean;
+    inneholderUtgifterOvernatting: boolean;
+    sumUtgifter: number;
+    målgruppe: string; // Faktisk målgruppe
+    aktivitet: AktivitetType;
 }
 
-export interface BeregningsresultatDagligReise {
-    offentligTransport: {
-        reiser: OffentligTransportReise[];
-    };
+export interface Beregningsplan {
+    omfang: Beregningsomfang;
+    fraDato?: string;
+    tidligsteEndring?: string;
 }
 
-export interface BeregningsresultatReiseTilSamling {
-    offentligTransport: BeregningsresultatOffentligTransport[];
-    privatBil: BeregningsresultatPrivatBil[];
-}
-export interface BeregningsresultatOffentligTransport {
-    reiseId: string;
-    adresse: string;
-    fom: string;
-    tom: string;
-    beløp: number;
-    begrunnelse: string;
-}
-export interface BeregningsresultatPrivatBil {
-    reiseId: string;
-    adresse: string;
-    fom: string;
-    tom: string;
-    sats: number;
-    totalReiseavstand: number;
-    parkering: number;
-    bompenger: number;
-    fergekostnad: number;
-    piggdekkavgift: number;
-    ekstrakostnader: number;
-    beløp: number;
-}
-
-export interface OffentligTransportReise {
-    reiseId: string;
-    adresse: string;
-    perioder: OffentligTransportPeriode[];
-}
-
-export interface OffentligTransportPeriode {
-    fom: string;
-    tom: string;
-    prisEnkeltbillett: number;
-    prisSyvdagersbillett: number;
-    pris30dagersbillett: number;
-    antallReisedagerPerUke: number;
-    antallReisedager: number;
-    beløp: number;
-    billettdetaljer: Record<BillettdetaljerEnum, number>;
-    brukersNavKontor?: string;
-    fraTidligereVedtak: boolean;
+enum Beregningsomfang {
+    ALLE_PERIODER = 'ALLE_PERIODER',
+    FRA_DATO = 'FRA_DATO',
+    GJENBRUK_FORRIGE_RESULTAT = 'GJENBRUK_FORRIGE_RESULTAT',
+    KUN_NYE_KJORELISTE_UKER = 'KUN_NYE_KJORELISTE_UKER',
 }
 
 export type BillettdetaljerEnum = 'ENKELTBILLETT' | 'SYVDAGERSBILLETT' | 'TRETTIDAGERSBILLETT';

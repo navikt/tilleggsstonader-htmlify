@@ -1,0 +1,29 @@
+{
+  "description": "Bruk når du sjekker oppsettet av et GitHub-repo i navikt mot krav i navikt/offentlig, anbefalinger i Golden Path og sikkerhetsplaybooken (sikkerhet.nav.no) samt GitHub-hygiene (.gitignore, innsjekkede env-filer). Bruk appsec-advisory for sårbarheter i kode og security-review for endringer før commit.",
+  "domain": "general",
+  "tags": [
+    "security",
+    "github",
+    "golden-path",
+    "repo-hygiene",
+    "compliance"
+  ],
+  "references": [
+    "references/checks.md",
+    "references/evidence.md"
+  ],
+  "examples": [
+    {
+      "prompt": "Følger dette repoet Navs beste praksis for GitHub og sikkerhet?",
+      "scenario": "Sjekk av et eksisterende repo mot grunnkravene"
+    },
+    {
+      "prompt": "Vi skal gjøre repoet offentlig. Hva mangler før vi kan åpne det?",
+      "scenario": "Klargjøring før et repo åpnes"
+    },
+    {
+      "prompt": "Gå gjennom oppsettet av navikt/min-app mot Golden Path og si hva vi bør fikse først",
+      "scenario": "Prioritert liste over mangler i repooppsettet"
+    }
+  ]
+}

@@ -17,15 +17,23 @@ export type VilkårFakta =
     | FaktaDagligReiseOffentligTransport
     | FaktaDagligReisePrivatBil
     | FaktaReiseTilSamlingOffentligTransport
-    | FaktaReiseTilSamlingPrivatBil;
+    | FaktaReiseTilSamlingPrivatBil
+    | FaktaReiseTilSamlingDrosje
+    | FaktaFlyttebyrå
+    | FaktaFlyttingSelv
+    | FaktaFlyttingUbestemt
+    | FaktaLøpendeUtgifterEnBolig;
 
 export interface VilkårFaktaBase {
-    reiseId: string;
     adresse?: string;
     type: VilkårFaktaType;
 }
 
-export interface FaktaDagligReiseOffentligTransport extends VilkårFaktaBase {
+export interface ReiseVilkårFaktaBase extends VilkårFaktaBase {
+    reiseId: string;
+}
+
+export interface FaktaDagligReiseOffentligTransport extends ReiseVilkårFaktaBase {
     type: VilkårFaktaType.DAGLIG_REISE_OFFENTLIG_TRANSPORT;
     reisedagerPerUke: number;
     prisEnkelbillett?: number | null;
@@ -33,28 +41,28 @@ export interface FaktaDagligReiseOffentligTransport extends VilkårFaktaBase {
     prisTrettidagersbillett?: number | null;
 }
 
-export interface FaktaDagligReisePrivatBil extends VilkårFaktaBase {
+export interface FaktaDagligReisePrivatBil extends ReiseVilkårFaktaBase {
     type: VilkårFaktaType.DAGLIG_REISE_PRIVAT_BIL;
-    reiseavstandEnVei: number;
+    totalReiseavstand: number;
     faktaDelperioder: FaktaDelperiodeDagligReisePrivatBil[];
     aktivitetId: string;
 }
 
-export interface FaktaDelperiodeDagligReisePrivatBil extends VilkårFaktaBase {
+export interface FaktaDelperiodeDagligReisePrivatBil {
     fom: string;
     tom: string;
     reisedagerPerUke: number;
     bompengerPerDag?: number;
     fergekostnadPerDag?: number;
 }
-export interface FaktaReiseTilSamlingOffentligTransport extends VilkårFaktaBase {
+export interface FaktaReiseTilSamlingOffentligTransport extends ReiseVilkårFaktaBase {
     type: VilkårFaktaType.REISE_TIL_SAMLING_OFFENTLIG_TRANSPORT;
     nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
     utgifterOffentligTransport: number;
     begrunnelse?: string;
     aktivitetId?: string;
 }
-export interface FaktaReiseTilSamlingPrivatBil extends VilkårFaktaBase {
+export interface FaktaReiseTilSamlingPrivatBil extends ReiseVilkårFaktaBase {
     type: VilkårFaktaType.REISE_TIL_SAMLING_PRIVAT_BIL;
     nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
     reiseAvstand: number;
@@ -66,9 +74,52 @@ export interface FaktaReiseTilSamlingPrivatBil extends VilkårFaktaBase {
     aktivitetId?: string;
 }
 
+export interface FaktaReiseTilSamlingDrosje extends VilkårFaktaBase {
+    type: VilkårFaktaType.REISE_TIL_SAMLING_DROSJE;
+    nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
+    utgifterDrosje: number;
+    begrunnelse: string;
+    aktivitetId?: string;
+}
+
 export interface NødvendigUtgiftReiseTilSamling {
     erUtgiftenNødvendig: SvarVurdering;
     begrunnelse?: string;
+}
+
+export interface FaktaFlyttebyrå extends VilkårFaktaBase {
+    type: VilkårFaktaType.FLYTTING_FLYTTEBYRÅ;
+    tilbud: TilbudFlyttebyrå[];
+    erUtgifterDokumentert: boolean;
+    nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
+}
+
+export interface FaktaFlyttingSelv extends VilkårFaktaBase {
+    type: VilkårFaktaType.FLYTTING_FLYTTE_SELV;
+    erUtgifterDokumentert: boolean;
+    avstandEnVei: number | null;
+    henger: number | null;
+    leiebil: number | null;
+    bompenger: number | null;
+    ferge: number | null;
+    parkering: number | null;
+    annet: number | null;
+    nødvendigUtgift: NødvendigUtgiftReiseTilSamling;
+}
+
+export interface FaktaFlyttingUbestemt extends VilkårFaktaBase {
+    type: VilkårFaktaType.FLYTTING_UBESTEMT;
+}
+
+export interface FaktaLøpendeUtgifterEnBolig extends VilkårFaktaBase {
+    type: VilkårFaktaType.LØPENDE_UTGIFTER_EN_BOLIG;
+    utgiftHjemsted: number;
+    utgiftAktivitetssted: number;
+}
+
+export interface TilbudFlyttebyrå {
+    navn: string | null;
+    pris: number | null;
 }
 
 export enum VilkårFaktaType {
@@ -76,6 +127,11 @@ export enum VilkårFaktaType {
     DAGLIG_REISE_OFFENTLIG_TRANSPORT = 'DAGLIG_REISE_OFFENTLIG_TRANSPORT',
     REISE_TIL_SAMLING_OFFENTLIG_TRANSPORT = 'REISE_TIL_SAMLING_OFFENTLIG_TRANSPORT',
     REISE_TIL_SAMLING_PRIVAT_BIL = 'REISE_TIL_SAMLING_PRIVAT_BIL',
+    REISE_TIL_SAMLING_DROSJE = 'REISE_TIL_SAMLING_DROSJE',
+    FLYTTING_FLYTTEBYRÅ = 'FLYTTING_FLYTTEBYRÅ',
+    FLYTTING_FLYTTE_SELV = 'FLYTTING_FLYTTE_SELV',
+    FLYTTING_UBESTEMT = 'FLYTTING_UBESTEMT',
+    LØPENDE_UTGIFTER_EN_BOLIG = 'LØPENDE_UTGIFTER_EN_BOLIG',
 }
 
 export const vilkårFaktaTypeTilTeXt: Record<VilkårFaktaType, string> = {
@@ -83,6 +139,11 @@ export const vilkårFaktaTypeTilTeXt: Record<VilkårFaktaType, string> = {
     DAGLIG_REISE_PRIVAT_BIL: 'Privat bil',
     REISE_TIL_SAMLING_OFFENTLIG_TRANSPORT: 'Offentlig transport',
     REISE_TIL_SAMLING_PRIVAT_BIL: 'Privat bil',
+    REISE_TIL_SAMLING_DROSJE: 'Drosje',
+    FLYTTING_FLYTTEBYRÅ: 'Flyttebyrå',
+    FLYTTING_FLYTTE_SELV: 'Flytting selv',
+    FLYTTING_UBESTEMT: 'Ubestemt flytting',
+    LØPENDE_UTGIFTER_EN_BOLIG: 'Løpende utgifter én bolig',
 };
 
 export interface DelvilkårInternt {
@@ -103,6 +164,8 @@ export enum Vilkårtype {
     LØPENDE_UTGIFTER_TO_BOLIGER = 'LØPENDE_UTGIFTER_TO_BOLIGER',
     DAGLIG_REISE = 'DAGLIG_REISE',
     REISE_TIL_SAMLING = 'REISE_TIL_SAMLING',
+    FLYTTING_TSO = 'FLYTTING_TSO',
+    FLYTTING_TSR = 'FLYTTING_TSR',
 }
 
 export const vilkårtypeTilTekst: Record<Vilkårtype, string> = {
@@ -112,6 +175,8 @@ export const vilkårtypeTilTekst: Record<Vilkårtype, string> = {
     UTGIFTER_OVERNATTING: 'Utgifter til overnatting',
     DAGLIG_REISE: 'Vilkår om daglige reiser',
     REISE_TIL_SAMLING: 'Vilkår om reise til samling',
+    FLYTTING_TSO: 'Vilkår om flytting',
+    FLYTTING_TSR: 'Vilkår om flytting',
 };
 
 export enum Vilkårsresultat {
@@ -159,3 +224,20 @@ export const erFaktaReiseTilSamlingPrivatBil = (
     fakta: VilkårFakta
 ): fakta is FaktaReiseTilSamlingPrivatBil =>
     fakta.type === VilkårFaktaType.REISE_TIL_SAMLING_PRIVAT_BIL;
+
+export const erFaktaReiseTilSamlingDrosje = (
+    fakta: VilkårFakta
+): fakta is FaktaReiseTilSamlingDrosje => fakta.type === VilkårFaktaType.REISE_TIL_SAMLING_DROSJE;
+
+export const erFaktaFlyttebyrå = (fakta: VilkårFakta): fakta is FaktaFlyttebyrå =>
+    fakta.type === VilkårFaktaType.FLYTTING_FLYTTEBYRÅ;
+
+export const erFaktaFlyttingSelv = (fakta: VilkårFakta): fakta is FaktaFlyttingSelv =>
+    fakta.type === VilkårFaktaType.FLYTTING_FLYTTE_SELV;
+
+export const erFaktaFlyttingUbestemt = (fakta: VilkårFakta): fakta is FaktaFlyttingUbestemt =>
+    fakta.type === VilkårFaktaType.FLYTTING_UBESTEMT;
+
+export const erFaktaLøpendeUtgifterEnBolig = (
+    fakta: VilkårFakta
+): fakta is FaktaLøpendeUtgifterEnBolig => fakta.type === VilkårFaktaType.LØPENDE_UTGIFTER_EN_BOLIG;

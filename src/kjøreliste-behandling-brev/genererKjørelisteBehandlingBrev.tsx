@@ -33,6 +33,7 @@ export const genererKjørelisteBehandlingBrev = (data: KjørelisteBehandlingBrev
                 <Signatur
                     enhet={data.behandlendeEnhet}
                     saksbehandlersignatur={data.saksbehandlerSignatur}
+                    besluttersignatur={data.beslutterSignatur}
                 />
             </body>
         </html>
@@ -55,6 +56,7 @@ export const Body: React.FC<{ data: KjørelisteBehandlingBrevData }> = ({ data }
             <Signatur
                 enhet={data.behandlendeEnhet}
                 saksbehandlersignatur={data.saksbehandlerSignatur}
+                besluttersignatur={data.beslutterSignatur}
             />
         </>
     );
@@ -84,6 +86,9 @@ const Innhold: React.FC<{ data: KjørelisteBehandlingBrevData }> = ({ data }) =>
                         </li>
                     ))}
                 </ul>
+                <p>
+                    Utbetalingen er beregnet i henhold til forskrift om tilleggsstønader §§ 3 og 5.
+                </p>
             </div>
             {data.begrunnelse && (
                 <div className="avsnitt">

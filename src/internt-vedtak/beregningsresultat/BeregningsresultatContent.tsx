@@ -1,15 +1,16 @@
-import { OffentligTransportTabell } from './OffentligTransportTabell';
-import { formaterNorskDato } from '../../felles/datoFormat';
 import { NonBreakingDiv } from '../felles';
-import { BeregnReiseTilSamlingTabell } from './BeregnReiseTilSamlingTabell';
+import { DagligReiseBeregningsresultatTabell } from './dagligeReiser/DagligeReiserBeregningsresultatTabell';
+import { ReiseTilSamlingBeregningsresultatTabell } from './reiseTilSamling/ReiseTilSamlingBeregningsresultatTabell';
+import { formaterPeriode } from '../../felles/datoFormat';
+import { booleanTilJaNei, kronerMedTusenSkilleEllerStrek } from '../../felles/tekstutils';
 import {
     Beregningsresultat,
     BeregningsresultatBoutgifter,
-    BeregningsresultatDagligReise,
+    BeregningsresultatFlytting,
     BeregningsresultatLæremidler,
-    BeregningsresultatReiseTilSamling,
     BeregningsresultatTilsynBarn,
 } from '../typer/beregningsresultat';
+import { faktiskMålgruppeTilTekst } from '../typer/målgruppeOgAktivitet';
 
 export const BeregningsresultatContent: React.FC<{
     beregningsresultat?: Beregningsresultat;
@@ -37,17 +38,108 @@ export const BeregningsresultatContent: React.FC<{
             )}
             {beregningsresultat.dagligReise && (
                 <DagligReiseBeregningsresultatTabell
-                    beregningsresultatDagligReise={beregningsresultat.dagligReise}
+                    beregningsresultat={beregningsresultat.dagligReise}
                 />
             )}
             {beregningsresultat.reiseTilSamling && (
                 <ReiseTilSamlingBeregningsresultatTabell
-                    beregningsresultatReiseTilSamling={beregningsresultat.reiseTilSamling}
+                    beregningsresultat={beregningsresultat.reiseTilSamling}
+                />
+            )}
+            {beregningsresultat.flytting && (
+                <FlyttingBeregningsresultatTabell
+                    beregningsresultat={beregningsresultat.flytting}
                 />
             )}
         </NonBreakingDiv>
     );
 };
+
+const FlyttingBeregningsresultatTabell: React.FC<{
+    beregningsresultat: BeregningsresultatFlytting;
+}> = ({ beregningsresultat }) => (
+    <table>
+        <thead>
+            <tr>
+                <th>Periode</th>
+                <th>Målgruppe</th>
+                <th>Stønadsbeløp</th>
+                <th>Beregningsgrunnlag</th>
+            </tr>
+        </thead>
+        <tbody>
+            {beregningsresultat.resultater.map((resultat, index) => (
+                <tr key={index}>
+                    <td>{formaterPeriode(resultat)}</td>
+                    <td>{faktiskMålgruppeTilTekst[resultat.målgruppe]}</td>
+                    <td>{kronerMedTusenSkilleEllerStrek(resultat.beløp)}</td>
+                    <td style={{ fontSize: '75%' }}>
+                        {resultat.grunnlag.type === 'FLYTTEBYRÅ' ? (
+                            <>
+                                {resultat.grunnlag.tilbud.map((tilbud, tilbudIndex) => (
+                                    <div key={tilbudIndex}>
+                                        Tilbud {tilbudIndex + 1}: {tilbud.navn},{' '}
+                                        {kronerMedTusenSkilleEllerStrek(tilbud.pris)}
+                                        {tilbud.erValgt ? ' (valgt)' : ''}
+                                    </div>
+                                ))}
+                                <div>
+                                    Utgifter dokumentert:{' '}
+                                    {booleanTilJaNei(resultat.grunnlag.erUtgifterDokumentert)}
+                                </div>
+                            </>
+                        ) : (
+                            <>
+                                <div>Avstand én vei: {resultat.grunnlag.avstandEnVei} km</div>
+                                <div>
+                                    Sats:{' '}
+                                    {resultat.grunnlag.sats.toLocaleString('nb-NO', {
+                                        minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2,
+                                    })}{' '}
+                                    kr
+                                </div>
+                                <div>
+                                    Sats bekreftet:{' '}
+                                    {booleanTilJaNei(resultat.grunnlag.satsBekreftet)}
+                                </div>
+                                <div>
+                                    Henger:{' '}
+                                    {kronerMedTusenSkilleEllerStrek(resultat.grunnlag.henger)}
+                                </div>
+                                <div>
+                                    Leiebil:{' '}
+                                    {kronerMedTusenSkilleEllerStrek(resultat.grunnlag.leiebil)}
+                                </div>
+                                <div>
+                                    Bompenger:{' '}
+                                    {kronerMedTusenSkilleEllerStrek(resultat.grunnlag.bompenger)}
+                                </div>
+                                <div>
+                                    Ferge: {kronerMedTusenSkilleEllerStrek(resultat.grunnlag.ferge)}
+                                </div>
+                                <div>
+                                    Parkering:{' '}
+                                    {kronerMedTusenSkilleEllerStrek(resultat.grunnlag.parkering)}
+                                </div>
+                                <div>
+                                    Annet: {kronerMedTusenSkilleEllerStrek(resultat.grunnlag.annet)}
+                                </div>
+                                <div>
+                                    Utgifter dokumentert:{' '}
+                                    {booleanTilJaNei(resultat.grunnlag.erUtgifterDokumentert)}
+                                </div>
+                            </>
+                        )}
+                        <div>
+                            Fra tidligere vedtak: {booleanTilJaNei(resultat.fraTidligereVedtak)}
+                        </div>
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+);
 
 const TilsynBarnBeregningsresultatTabell: React.FC<{
     beregningsresultatTilsynBarn: BeregningsresultatTilsynBarn[];
@@ -56,7 +148,7 @@ const TilsynBarnBeregningsresultatTabell: React.FC<{
         <thead>
             <tr>
                 <th>Periode</th>
-                <th>Barn</th>
+                <th>Antall barn</th>
                 <th>Månedlige utgifter</th>
                 <th>Dagsats</th>
                 <th>Stønadsbeløp</th>
@@ -82,23 +174,32 @@ const LæremidlerBeregningsresultatTabell: React.FC<{
     <table>
         <thead>
             <tr>
-                <th>Fom</th>
-                <th>Tom</th>
+                <th>Periode</th>
                 <th>Ant. månder</th>
                 <th>Månedsbeløp</th>
                 <th>Stønadsbeløp</th>
                 <th>Utbetalingsdato</th>
+                <th>Ekstrainformasjon</th>
             </tr>
         </thead>
         <tbody>
             {beregningsresultatLæremidler.map((beregningsresultat, index) => (
                 <tr key={index}>
-                    <td>{beregningsresultat.fom}</td>
-                    <td>{beregningsresultat.tom}</td>
+                    <td>{formaterPeriode(beregningsresultat)}</td>
                     <td>{beregningsresultat.antallMåneder}</td>
                     <td>{beregningsresultat.stønadsbeløpPerMåned}</td>
                     <td>{beregningsresultat.stønadsbeløpForPeriode}</td>
                     <td>{beregningsresultat.utbetalingsdato}</td>
+                    <td style={{ fontSize: '75%' }}>
+                        <div>Studienivå: {beregningsresultat.studienivå}</div>
+                        <div>Studieprosent: {beregningsresultat.studieprosent}</div>
+                        <div>Aktivitet: {beregningsresultat.aktivitet}</div>
+                        <div>Faktisk målgruppe: {beregningsresultat.målgruppe}</div>
+                        <div>
+                            Del av tidligere utbetaling:{' '}
+                            {booleanTilJaNei(beregningsresultat.delAvTidligereUtbetaling)}
+                        </div>
+                    </td>
                 </tr>
             ))}
         </tbody>
@@ -111,38 +212,41 @@ const BoutgifterBeregningsresultatTabell: React.FC<{
     <table>
         <thead>
             <tr>
-                <th>Fom</th>
-                <th>Tom</th>
+                <th>Periode</th>
+                <th>Sum utgifter</th>
                 <th>Stønadsbeløp</th>
+                <th>Ekstrainformasjon</th>
             </tr>
         </thead>
         <tbody>
             {beregningsresultatBoutgifter.map((beregningsresultat, index) => (
                 <tr key={index}>
-                    <td>{formaterNorskDato(beregningsresultat.fom)}</td>
-                    <td>{formaterNorskDato(beregningsresultat.tom)}</td>
+                    <td>{formaterPeriode(beregningsresultat)}</td>
+                    <td>{beregningsresultat.sumUtgifter}</td>
                     <td>{beregningsresultat.stønadsbeløp}</td>
+                    <td style={{ fontSize: '75%' }}>
+                        <div>
+                            Del av tidligere utbetaling:{' '}
+                            {booleanTilJaNei(beregningsresultat.delAvTidligereUtbetaling)}
+                        </div>
+                        <div>
+                            Makssats bekreftet:{' '}
+                            {booleanTilJaNei(beregningsresultat.makssatsBekreftet)}
+                        </div>
+                        <div>
+                            {' '}
+                            Får dekt faktiske utgifter:{' '}
+                            {booleanTilJaNei(beregningsresultat.skalFåDekketFaktiskeUtgifter)}
+                        </div>
+                        <div>
+                            Inneholder utgifter overnatting:{' '}
+                            {booleanTilJaNei(beregningsresultat.inneholderUtgifterOvernatting)}
+                        </div>
+                        <div>Aktivitet: {beregningsresultat.aktivitet}</div>
+                        <div>Faktisk målgruppe: {beregningsresultat.målgruppe}</div>
+                    </td>
                 </tr>
             ))}
         </tbody>
     </table>
 );
-
-const DagligReiseBeregningsresultatTabell: React.FC<{
-    beregningsresultatDagligReise: BeregningsresultatDagligReise;
-}> = ({ beregningsresultatDagligReise }) => {
-    const offentligTransport = beregningsresultatDagligReise.offentligTransport?.reiser ?? [];
-    if (offentligTransport.length === 0) {
-        return null;
-    }
-    return <OffentligTransportTabell offentligTransportReiser={offentligTransport} />;
-};
-const ReiseTilSamlingBeregningsresultatTabell: React.FC<{
-    beregningsresultatReiseTilSamling: BeregningsresultatReiseTilSamling;
-}> = ({ beregningsresultatReiseTilSamling }) => {
-    return (
-        <BeregnReiseTilSamlingTabell
-            beregningsresultatReiseTilSamling={beregningsresultatReiseTilSamling}
-        />
-    );
-};

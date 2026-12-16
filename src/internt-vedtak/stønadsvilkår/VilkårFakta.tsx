@@ -1,16 +1,26 @@
 import { formaterPeriode } from '../../felles/datoFormat';
-import { kronerMedTusenSkilleEllerStrek } from '../../felles/tekstutils';
+import { kronerMedTusenSkilleEllerStrek, booleanTilJaNei } from '../../felles/tekstutils';
 import {
-    erFaktaDagligReisePrivatBil,
-    VilkårFakta,
-    FaktaDagligReisePrivatBil,
     erFaktaDagligReiseOffentligTransport,
-    FaktaDagligReiseOffentligTransport,
-    FaktaReiseTilSamlingOffentligTransport,
+    erFaktaDagligReisePrivatBil,
+    erFaktaFlyttebyrå,
+    erFaktaFlyttingSelv,
+    erFaktaFlyttingUbestemt,
+    erFaktaLøpendeUtgifterEnBolig,
+    erFaktaReiseTilSamlingDrosje,
     erFaktaReiseTilSamlingOffentligTransport,
+    erFaktaReiseTilSamlingPrivatBil,
+    FaktaDagligReiseOffentligTransport,
+    FaktaDagligReisePrivatBil,
+    FaktaFlyttebyrå,
+    FaktaFlyttingSelv,
+    FaktaFlyttingUbestemt,
+    FaktaLøpendeUtgifterEnBolig,
+    FaktaReiseTilSamlingDrosje,
+    FaktaReiseTilSamlingOffentligTransport,
     FaktaReiseTilSamlingPrivatBil,
     NødvendigUtgiftReiseTilSamling,
-    erFaktaReiseTilSamlingPrivatBil,
+    VilkårFakta,
 } from '../typer/vilkår';
 import { svarVurderingTilTekst } from '../typer/vilkårperiode';
 
@@ -33,8 +43,49 @@ export const Fakta: React.FC<{ fakta: VilkårFakta }> = ({ fakta }) => {
         return <FaktaReiseTilSamlingPrivatBilOppsummering fakta={fakta} />;
     }
 
+    if (erFaktaReiseTilSamlingDrosje(fakta)) {
+        return <FaktaReiseTilSamlingDrosjeOppsummering fakta={fakta} />;
+    }
+
+    if (erFaktaFlyttebyrå(fakta)) {
+        return <FaktaFlyttebyråOppsummering fakta={fakta} />;
+    }
+
+    if (erFaktaFlyttingSelv(fakta)) {
+        return <FaktaFlyttingSelvOppsummering fakta={fakta} />;
+    }
+
+    if (erFaktaFlyttingUbestemt(fakta)) {
+        return <FaktaFlyttingUbestemtOppsummering fakta={fakta} />;
+    }
+
+    if (erFaktaLøpendeUtgifterEnBolig(fakta)) {
+        return <FaktaLøpendeUtgifterEnBoligOppsummering fakta={fakta} />;
+    }
+
     return null;
 };
+
+const FaktaLøpendeUtgifterEnBoligOppsummering: React.FC<{
+    fakta: FaktaLøpendeUtgifterEnBolig;
+}> = ({ fakta }) => (
+    <FaktaContainer tittel="Løpende utgifter én bolig">
+        <div>
+            Utgift bolig på tidligere hjemsted per måned:{' '}
+            {kronerMedTusenSkilleEllerStrek(fakta.utgiftHjemsted)}
+        </div>
+        <div>
+            Utgift bolig på aktivitetssted per måned:{' '}
+            {kronerMedTusenSkilleEllerStrek(fakta.utgiftAktivitetssted)}
+        </div>
+        <div>
+            Merutgift per måned:{' '}
+            {kronerMedTusenSkilleEllerStrek(
+                Math.max(0, fakta.utgiftAktivitetssted - fakta.utgiftHjemsted)
+            )}
+        </div>
+    </FaktaContainer>
+);
 
 export const FaktaDagligReiseOffentligTransportOppsummering: React.FC<{
     fakta: FaktaDagligReiseOffentligTransport;
@@ -70,7 +121,7 @@ export const FaktaDagligReisePrivatBilOppsummering: React.FC<{
 }> = ({ fakta }) => {
     return (
         <FaktaContainer tittel="Fakta privat bil">
-            <p>Reiseavstand én vei: {fakta.reiseavstandEnVei} km</p>
+            <p>Total reiseavstand: {fakta.totalReiseavstand} km</p>
             <table>
                 <thead>
                     <tr>
@@ -113,6 +164,22 @@ const FaktaReiseTilSamlingOffentligTransportOppsummering: React.FC<{
     );
 };
 
+const FaktaReiseTilSamlingDrosjeOppsummering: React.FC<{
+    fakta: FaktaReiseTilSamlingDrosje;
+}> = ({ fakta }) => {
+    return (
+        <FaktaContainer tittel="Fakta drosje">
+            <>
+                {fakta.aktivitetId != null && <div>Aktivitet ID: {fakta.aktivitetId}</div>}
+                <NødvendigUtgiftOppsummering nødvendigUtgift={fakta.nødvendigUtgift} />
+                <div>Utgifter: {kronerMedTusenSkilleEllerStrek(fakta.utgifterDrosje)}</div>
+
+                <div>Spesifikasjon av utgift (obligatorisk): {fakta.begrunnelse || '-'}</div>
+            </>
+        </FaktaContainer>
+    );
+};
+
 const FaktaReiseTilSamlingPrivatBilOppsummering: React.FC<{
     fakta: FaktaReiseTilSamlingPrivatBil;
 }> = ({ fakta }) => {
@@ -141,17 +208,54 @@ const NødvendigUtgiftOppsummering: React.FC<{
     return (
         <div style={{ marginTop: '16px', marginBottom: '16px' }}>
             <div>
-                Er utgiften nødvendig: {svarVurderingTilTekst[nødvendigUtgift.erUtgiftenNødvendig]}
+                Er hele utgiften nødvendig:{' '}
+                {svarVurderingTilTekst[nødvendigUtgift.erUtgiftenNødvendig]}
             </div>
             {nødvendigUtgift.begrunnelse && (
                 <>
-                    <div>Hvorfor var ikke utgiften nødvendig?</div>
+                    <div>Hvorfor vurderes ikke hele eller deler av utgiften som nødvendig?</div>
                     <div>{nødvendigUtgift.begrunnelse}</div>
                 </>
             )}
         </div>
     );
 };
+
+const FaktaFlyttebyråOppsummering: React.FC<{ fakta: FaktaFlyttebyrå }> = ({ fakta }) => (
+    <FaktaContainer tittel="Fakta flyttebyrå">
+        {fakta.tilbud.map((tilbud, index) => (
+            <div key={index}>
+                Tilbud {index + 1}: {tilbud.navn || '-'} (
+                {kronerMedTusenSkilleEllerStrek(tilbud.pris)})
+            </div>
+        ))}
+
+        <div>Utgifter dokumentert: {booleanTilJaNei(fakta.erUtgifterDokumentert)}</div>
+        <NødvendigUtgiftOppsummering nødvendigUtgift={fakta.nødvendigUtgift} />
+    </FaktaContainer>
+);
+
+const FaktaFlyttingSelvOppsummering: React.FC<{ fakta: FaktaFlyttingSelv }> = ({ fakta }) => (
+    <FaktaContainer tittel="Fakta flytting selv">
+        <div>Avstand én vei: {fakta.avstandEnVei == null ? '-' : `${fakta.avstandEnVei} km`}</div>
+        <div>Henger: {kronerMedTusenSkilleEllerStrek(fakta.henger)}</div>
+        <div>Leiebil: {kronerMedTusenSkilleEllerStrek(fakta.leiebil)}</div>
+        <div>Bompenger: {kronerMedTusenSkilleEllerStrek(fakta.bompenger)}</div>
+        <div>Ferge: {kronerMedTusenSkilleEllerStrek(fakta.ferge)}</div>
+        <div>Parkering: {kronerMedTusenSkilleEllerStrek(fakta.parkering)}</div>
+        <div>Annet: {kronerMedTusenSkilleEllerStrek(fakta.annet)}</div>
+        <div>Utgifter dokumentert: {booleanTilJaNei(fakta.erUtgifterDokumentert)}</div>
+        <NødvendigUtgiftOppsummering nødvendigUtgift={fakta.nødvendigUtgift} />
+    </FaktaContainer>
+);
+
+const FaktaFlyttingUbestemtOppsummering: React.FC<{ fakta: FaktaFlyttingUbestemt }> = ({
+    fakta,
+}) => (
+    <FaktaContainer tittel="Fakta flytting">
+        <div>Adresse: {fakta.adresse || '-'}</div>
+    </FaktaContainer>
+);
 
 const FaktaContainer: React.FC<{ tittel: string; children: React.ReactNode }> = ({
     tittel,

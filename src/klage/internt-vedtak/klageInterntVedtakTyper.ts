@@ -137,6 +137,7 @@ enum FolketrygdlovenHjemmelTS {
     FTRL_11_A_4_3 = 'FTRL_11_A_4_3',
     FTRL_15_11 = 'FTRL_15_11',
     FTRL_17_10 = 'FTRL_17_10',
+    FTRL_17_10_A = 'FTRL_17_10_A',
     FTRL_17_15 = 'FTRL_17_15',
     FTRL_21_12 = 'FTRL_21_12',
     FTRL_22_13 = 'FTRL_22_13',
@@ -157,6 +158,7 @@ enum TilleggsstønadforskriftenHjemmel {
     FS_TILL_ST_13_BEREGNING_LAEREMIDLER = 'FS_TILL_ST_13_BEREGNING_LAEREMIDLER',
     FS_TILL_ST_15_2 = 'FS_TILL_ST_15_2',
     FS_TILL_ST_15_3 = 'FS_TILL_ST_15_3',
+    FS_TILL_ST_5 = 'FS_TILL_ST_5',
 }
 
 enum ForeldeseslovenHjemmel {
@@ -201,6 +203,7 @@ const folketrygdlovenTSVisningstekster: Record<FolketrygdlovenHjemmelTS, string>
     FTRL_11_A_4_3: 'Ftrl. § 11 A-4 3. ledd',
     FTRL_15_11: 'Ftrl. § 15-11',
     FTRL_17_10: 'Ftrl. § 17-10',
+    FTRL_17_10_A: 'Ftrl. § 17-10 a',
     FTRL_17_15: 'Ftrl. § 17-15',
     FTRL_21_12: 'Ftrl. § 21-12',
     FTRL_22_13: 'Ftrl. § 22-13',
@@ -221,6 +224,7 @@ const tilleggsstønadforskriftenVisningstekster: Record<Tilleggsstønadforskrift
     FS_TILL_ST_13_BEREGNING_LAEREMIDLER: 'Til.st.forskr. § 13',
     FS_TILL_ST_15_2: 'Til.st.forskr. § 15 2. ledd',
     FS_TILL_ST_15_3: 'Til.st.forskr. § 15 3. ledd',
+    FS_TILL_ST_5: 'Til.st.forskr. § 5',
 };
 
 const foreldeseslovenVisningstekster: Record<ForeldeseslovenHjemmel, string> = {
