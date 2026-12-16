@@ -53,7 +53,6 @@ export const VilkårContent: React.FC<{
                                 <ResultatOgIkon resultat={vilkår.resultat} ikonStørrelse={20} />)
                             </h3>
                             {vilkår.utgift && <div>Utgift: {vilkår.utgift} kr</div>}
-                            {vilkår.fakta?.reiseId && <div>Reiseid: {vilkår.fakta.reiseId}</div>}
                             {vilkår.slettetKommentar && (
                                 <div>Slettet kommentar: {vilkår.slettetKommentar}</div>
                             )}
