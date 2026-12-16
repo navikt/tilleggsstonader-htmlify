@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { VilkårContent } from './stønadsvilkår/VilkårContent';
-import { ROAHVilkår, vilkårtypeTilTekst } from './typer/vilkår';
+import { ROAHVilkår, Vilkårtype, vilkårtypeTilTekst } from './typer/vilkår';
 import { tekstEllerFeil } from '../felles/tekstutils';
 
 export const ROAHVilkårContent: React.FC<{ vilkårsett: ROAHVilkår[] }> = ({ vilkårsett }) => {
@@ -11,11 +11,15 @@ export const ROAHVilkårContent: React.FC<{ vilkårsett: ROAHVilkår[] }> = ({ v
 
     return (
         <>
-            <h2>Vilkår reise ved oppstart, avslutning og hjemreise</h2>
             {vilkårsett.map(({ midlertidigBosted, reiser }, index) => (
                 <section key={index}>
-                    <h3>{tekstEllerFeil(vilkårtypeTilTekst, midlertidigBosted.type)}</h3>
-                    <div className="roah-parent-wrapper">
+                    <h2>
+                        {tekstEllerFeil(
+                            vilkårtypeTilTekst,
+                            Vilkårtype.ROAH_MIDLERTIDIG_BOSTED_PERIODE
+                        )}
+                    </h2>
+                    <div className="vilkar-rad-content">
                         <VilkårContent
                             vilkårsett={[midlertidigBosted]}
                             visKantlinje={false}
@@ -23,14 +27,11 @@ export const ROAHVilkårContent: React.FC<{ vilkårsett: ROAHVilkår[] }> = ({ v
                         />
                         {reiser.map((reise, reiseIndex) => (
                             <React.Fragment key={reiseIndex}>
-                                <h4>{tekstEllerFeil(vilkårtypeTilTekst, reise.type)}</h4>
-                                <div className="roah-reise-wrapper">
-                                    <VilkårContent
-                                        vilkårsett={[reise]}
-                                        visKantlinje={false}
-                                        visOverskrift={false}
-                                    />
-                                </div>
+                                <VilkårContent
+                                    vilkårsett={[reise]}
+                                    visKantlinje={true}
+                                    visOverskrift={true}
+                                />
                             </React.Fragment>
                         ))}
                     </div>

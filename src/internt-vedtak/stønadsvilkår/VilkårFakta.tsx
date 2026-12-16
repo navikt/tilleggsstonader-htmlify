@@ -10,6 +10,9 @@ import {
     erFaktaReiseTilSamlingDrosje,
     erFaktaReiseTilSamlingOffentligTransport,
     erFaktaReiseTilSamlingPrivatBil,
+    FaktaROAHMidlertidigBosted,
+    FaktaROAHOffentligTransport,
+    FaktaROAHPrivatBil,
     FaktaDagligReiseOffentligTransport,
     FaktaDagligReisePrivatBil,
     FaktaFlyttebyrå,
@@ -20,12 +23,24 @@ import {
     FaktaReiseTilSamlingOffentligTransport,
     FaktaReiseTilSamlingPrivatBil,
     NødvendigUtgiftReiseTilSamling,
+    typeReiseformålTilTekst,
     VilkårFakta,
+    VilkårFaktaType,
+    vilkårFaktaTypeTilTeXt,
 } from '../typer/vilkår';
 import { svarVurderingTilTekst } from '../typer/vilkårperiode';
 
 export const Fakta: React.FC<{ fakta: VilkårFakta }> = ({ fakta }) => {
     if (!fakta) return null;
+
+    if (
+        fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_MIDLERTIDIG_BOSTED ||
+        fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT ||
+        fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_PRIVAT_BIL ||
+        fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT
+    ) {
+        return <FaktaROAHOppsummering fakta={fakta} />;
+    }
 
     if (erFaktaDagligReiseOffentligTransport(fakta)) {
         return <FaktaDagligReiseOffentligTransportOppsummering fakta={fakta} />;
@@ -65,6 +80,86 @@ export const Fakta: React.FC<{ fakta: VilkårFakta }> = ({ fakta }) => {
 
     return null;
 };
+
+type FaktaROAH =
+    | FaktaROAHMidlertidigBosted
+    | FaktaROAHOffentligTransport
+    | FaktaROAHPrivatBil
+    | Extract<VilkårFakta, { type: VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT }>;
+
+const FaktaROAHOppsummering: React.FC<{ fakta: FaktaROAH }> = ({ fakta }) => (
+    <FaktaContainer tittel={`Fakta: ${vilkårFaktaTypeTilTeXt[fakta.type]}`}>
+        <div>Aktivitet-ID: {'aktivitetId' in fakta ? fakta.aktivitetId : '-'}</div>
+        {fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_MIDLERTIDIG_BOSTED && (
+            <FaktaROAHMidlertidigBostedOppsummering fakta={fakta} />
+        )}
+        {fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT && (
+            <FaktaROAHOffentligTransportOppsummering fakta={fakta} />
+        )}
+        {fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_PRIVAT_BIL && (
+            <FaktaROAHPrivatBilOppsummering fakta={fakta} />
+        )}
+        {fakta.type === VilkårFaktaType.REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT && (
+            <div>Reiseformål: {typeReiseformålTilTekst[fakta.typeReiseformål]}</div>
+        )}
+    </FaktaContainer>
+);
+
+const FaktaROAHMidlertidigBostedOppsummering: React.FC<{
+    fakta: FaktaROAHMidlertidigBosted;
+}> = ({ fakta }) => (
+    <>
+        <div>Fra adresse: {fakta.fraAdresse}</div>
+        <div>Til adresse: {fakta.tilAdresse}</div>
+        <div>
+            Antall hjemreiser innenfor ordinær kvote: {fakta.antallHjemreiserOrdinærKvote ?? '-'}
+        </div>
+        <div>Begrunnelse for antall hjemreiser: {fakta.begrunnelseAntallHjemreiser ?? '-'}</div>
+    </>
+);
+
+const FaktaROAHOffentligTransportOppsummering: React.FC<{
+    fakta: FaktaROAHOffentligTransport;
+}> = ({ fakta }) => (
+    <>
+        <div>Reiseformål: {typeReiseformålTilTekst[fakta.typeReiseformål]}</div>
+        <NødvendigUtgift fakta={fakta} />
+        <div>
+            Utgifter til offentlig transport:{' '}
+            {kronerMedTusenSkilleEllerStrek(fakta.utgifterOffentligTransport)}
+        </div>
+        <div>Spesifikasjon av utgift: {fakta.begrunnelse ?? '-'}</div>
+    </>
+);
+
+const FaktaROAHPrivatBilOppsummering: React.FC<{ fakta: FaktaROAHPrivatBil }> = ({ fakta }) => (
+    <>
+        <div>Reiseformål: {typeReiseformålTilTekst[fakta.typeReiseformål]}</div>
+        <NødvendigUtgift fakta={fakta} />
+        <div>Samlet kjøreavstand tur/retur: {fakta.reiseavstand} km</div>
+        <div>Bompenger: {kronerMedTusenSkilleEllerStrek(fakta.bompenger ?? undefined)}</div>
+        <div>Fergekostnad: {kronerMedTusenSkilleEllerStrek(fakta.fergekostnad ?? undefined)}</div>
+        <div>Parkering: {kronerMedTusenSkilleEllerStrek(fakta.parkering ?? undefined)}</div>
+        <div>
+            Piggdekkavgift: {kronerMedTusenSkilleEllerStrek(fakta.piggdekkavgift ?? undefined)}
+        </div>
+        <div>Spesifikasjon av utgift: {fakta.begrunnelse ?? '-'}</div>
+    </>
+);
+
+const NødvendigUtgift: React.FC<{
+    fakta: FaktaROAHOffentligTransport | FaktaROAHPrivatBil;
+}> = ({ fakta }) => (
+    <div>
+        <div>
+            Er utgiften nødvendig:{' '}
+            {svarVurderingTilTekst[fakta.nødvendigUtgift.erUtgiftenNødvendig]}
+        </div>
+        <div>
+            Begrunnelse for nødvendighetsvurderingen: {fakta.nødvendigUtgift.begrunnelse ?? '-'}
+        </div>
+    </div>
+);
 
 const FaktaLøpendeUtgifterEnBoligOppsummering: React.FC<{
     fakta: FaktaLøpendeUtgifterEnBolig;
