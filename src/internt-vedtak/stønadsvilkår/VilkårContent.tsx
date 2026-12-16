@@ -3,7 +3,7 @@ import React from 'react';
 import { ResultatOgIkon } from './ResultatOgIkon';
 import { Fakta } from './VilkårFakta';
 import { Vurderinger } from './Vurderinger';
-import { formaterNorskDato, formaterNullablePeriode } from '../../felles/datoFormat';
+import { formaterNorskDato, formaterNullablePeriodeEllerTomStreng } from '../../felles/datoFormat';
 import { tekstEllerFeil } from '../../felles/tekstutils';
 import { NonBreakingDiv } from '../felles';
 import { Vilkår, vilkårtypeTilTekst } from '../typer/vilkår';
@@ -37,7 +37,7 @@ export const VilkårContent: React.FC<{
                     {liste.map((vilkår, index) => (
                         <NonBreakingDiv key={index} className={'vilkar-rad-content'}>
                             <h3>
-                                {formaterNullablePeriode(vilkår.fom, vilkår.tom)}{' '}
+                                {formaterNullablePeriodeEllerTomStreng(vilkår.fom, vilkår.tom)}{' '}
                                 {vilkår.fakta?.adresse && `- ${vilkår.fakta.adresse}`} (
                                 <ResultatOgIkon resultat={vilkår.resultat} ikonStørrelse={20} />)
                             </h3>
