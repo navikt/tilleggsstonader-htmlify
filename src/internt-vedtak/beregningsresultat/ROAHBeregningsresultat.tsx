@@ -93,7 +93,7 @@ const PrivatBilReisedetaljer: React.FC<{ grunnlag: BeregningsgrunnlagPrivatBilRO
                 ))}
                 <PrivatBilReisedetaljerRad
                     navn="Sum ekstrakostnader"
-                    verdi={kostnader.length ? kronerMedTusenSkilleEllerStrek(ekstrakostnader.totalsum) : '-'}
+                    verdi={kronerMedTusenSkilleEllerStrek(ekstrakostnader.totalsum)}
                     medSkillelinje
                 />
             </tbody>
