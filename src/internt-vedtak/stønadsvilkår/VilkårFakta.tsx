@@ -136,7 +136,7 @@ const FaktaROAHPrivatBilOppsummering: React.FC<{ fakta: FaktaROAHPrivatBil }> = 
     <>
         <div>Reiseformål: {typeReiseformålTilTekst[fakta.typeReiseformål]}</div>
         <NødvendigUtgift fakta={fakta} />
-        <div>Samlet kjøreavstand tur/retur: {fakta.reiseavstand} km</div>
+        <div>Samlet kjøreavstand: {fakta.reiseavstand} km</div>
         <div>Bompenger: {kronerMedTusenSkilleEllerStrek(fakta.bompenger ?? undefined)}</div>
         <div>Fergekostnad: {kronerMedTusenSkilleEllerStrek(fakta.fergekostnad ?? undefined)}</div>
         <div>Parkering: {kronerMedTusenSkilleEllerStrek(fakta.parkering ?? undefined)}</div>
