@@ -71,6 +71,10 @@ body {
     border-left: 2px solid grey;
 }
 
+.vilkar-rad-content.uten-kantlinje {
+    border-left: none;
+}
+
 .vilkårsresultat-ikon {
     display: inline-block;
     width: 24px;

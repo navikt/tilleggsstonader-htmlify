@@ -8,6 +8,8 @@ export enum Stønadstype {
     REISE_TIL_SAMLING_TSR = 'REISE_TIL_SAMLING_TSR',
     FLYTTING_TSO = 'FLYTTING_TSO',
     FLYTTING_TSR = 'FLYTTING_TSR',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO = 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR = 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR',
 }
 
 export const stønadstypeTilTekst: Record<Stønadstype, string> = {
@@ -20,6 +22,8 @@ export const stønadstypeTilTekst: Record<Stønadstype, string> = {
     REISE_TIL_SAMLING_TSR: 'reise til samling',
     FLYTTING_TSO: 'flytting',
     FLYTTING_TSR: 'flytting',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO: 'reise ved oppstart, avslutning og hjemreise',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR: 'reise ved oppstart, avslutning og hjemreise',
 };
 
 export const tittelInterntVedtak = (stønadstype: Stønadstype): string => {
