@@ -8,7 +8,52 @@ export interface Beregningsresultat {
     boutgifter?: BeregningsresultatBoutgifter[];
     dagligReise?: BeregningsresultatDagligReise;
     reiseTilSamling?: BeregningsresultatReiseTilSamling;
+    reiseOppstartAvslutningHjemreise?: BeregningsresultatROAH;
     flytting?: BeregningsresultatFlytting;
+}
+
+export interface BeregningsresultatROAH {
+    perioder: BeregningsresultatPeriodeMidlertidigBosted[];
+}
+
+export interface BeregningsresultatPeriodeMidlertidigBosted {
+    adresseOriginaltBosted: string;
+    adresseMidlertidigBosted: string;
+    fom: string;
+    tom: string;
+    reiser: BeregningsresultatReiseROAH[];
+}
+
+export interface BeregningsresultatReiseROAH {
+    reiseId: string;
+    beløp: number;
+    grunnlag: BeregningsgrunnlagOffentligTransportROAH | BeregningsgrunnlagPrivatBilROAH;
+}
+
+interface BeregningsgrunnlagFellesROAH {
+    typeReiseformål: 'OPPSTART' | 'AVSLUTNING' | 'HJEMREISE';
+    fom: string;
+    tom: string;
+    begrunnelse?: string;
+}
+
+export interface BeregningsgrunnlagOffentligTransportROAH extends BeregningsgrunnlagFellesROAH {
+    transportmiddel: 'OFFENTLIG_TRANSPORT';
+    utgifter: number;
+}
+
+export interface BeregningsgrunnlagPrivatBilROAH extends BeregningsgrunnlagFellesROAH {
+    transportmiddel: 'PRIVAT_BIL';
+    sats: number;
+    totalReiseavstand: number;
+    kjøreutgift: number;
+    ekstrakostnader: {
+        totalsum: number;
+        bompenger?: number | null;
+        fergekostnad?: number | null;
+        parkering?: number | null;
+        piggdekkavgift?: number | null;
+    };
 }
 
 export interface BeregningsresultatFlytting {

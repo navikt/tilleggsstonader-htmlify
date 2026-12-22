@@ -21,21 +21,28 @@ const grupperPerTypeOgBarn = (vilkårsett: Vilkår[]): Record<string, Vilkår[]>
 
 export const VilkårContent: React.FC<{
     vilkårsett: Vilkår[];
-}> = ({ vilkårsett }) => (
+    visKantlinje?: boolean;
+    visOverskrift?: boolean;
+}> = ({ vilkårsett, visKantlinje = true, visOverskrift = true }) => (
     <NonBreakingDiv>
         {Object.values(grupperPerTypeOgBarn(vilkårsett)).map((liste, indexVilkår) => {
             const førsteVilkår = liste[0];
 
             return (
                 <NonBreakingDiv key={indexVilkår}>
-                    <h2>{tekstEllerFeil(vilkårtypeTilTekst, førsteVilkår.type)}</h2>
+                    {visOverskrift && (
+                        <h2>{tekstEllerFeil(vilkårtypeTilTekst, førsteVilkår.type)}</h2>
+                    )}
                     {førsteVilkår.fødselsdatoBarn && (
                         <div>
                             Barn med fødselsdato: {formaterNorskDato(førsteVilkår.fødselsdatoBarn)}
                         </div>
                     )}
                     {liste.map((vilkår, index) => (
-                        <NonBreakingDiv key={index} className={'vilkar-rad-content'}>
+                        <NonBreakingDiv
+                            key={index}
+                            className={`vilkar-rad-content${visKantlinje ? '' : ' uten-kantlinje'}`}
+                        >
                             <h3>
                                 {formaterNullablePeriodeEllerTomStreng(vilkår.fom, vilkår.tom)}{' '}
                                 {vilkår.fakta?.adresse && `- ${vilkår.fakta.adresse}`} (
